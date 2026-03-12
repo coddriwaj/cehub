@@ -1,26 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-bg: #0a0a0f;
+  --color-surface: #13131a;
+  --color-surface2: #1c1c28;
+  --color-border: #2a2a3d;
+  --color-accent: #00f5a0;
+  --color-muted: #6b6b8a;
+  --font-sans: 'Syne', sans-serif;
+  --font-mono: 'Space Mono', monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+body { background: #0a0a0f; color: #e8e8f0; font-family: 'Syne', sans-serif; }
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,245,160,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,160,.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none; z-index: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #13131a; }
+::-webkit-scrollbar-thumb { background: #2a2a3d; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #00f5a0; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  @reference "tailwindcss";
+
+  .btn-primary { @apply bg-[#00f5a0] text-black font-bold px-4 py-2 rounded-lg text-sm transition-all hover:brightness-110 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-ghost   { @apply bg-transparent border border-[#2a2a3d] text-[#e8e8f0] font-semibold px-4 py-2 rounded-lg text-sm transition-all hover:border-[#00f5a0] hover:text-[#00f5a0]; }
+  .btn-danger  { @apply bg-transparent border border-red-500/30 text-red-400 font-semibold px-3 py-1.5 rounded-lg text-xs transition-all hover:bg-red-500/10; }
+  .card        { @apply bg-[#13131a] border border-[#2a2a3d] rounded-xl; }
+  .input       { @apply w-full bg-[#1c1c28] border border-[#2a2a3d] rounded-lg px-4 py-2.5 text-[#e8e8f0] text-sm outline-none transition-colors focus:border-[#00f5a0] placeholder:text-[#6b6b8a]; }
+  .label       { @apply block text-xs font-bold uppercase tracking-widest text-[#6b6b8a] mb-1.5; }
 }
